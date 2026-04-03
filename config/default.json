@@ -1,0 +1,69 @@
+{
+  "security": {
+    "sessionTimeout": 1800000,
+    "confirmationTimeout": 300000,
+    "rateLimit": 60,
+    "maxPendingConfirmations": 5,
+    "dangerousOperations": [
+      "shell_exec",
+      "file_write",
+      "file_delete",
+      "file_edit",
+      "git_push",
+      "git_reset",
+      "agent_launch"
+    ],
+    "requireConfirmation": [
+      "shell_exec",
+      "file_write",
+      "file_delete",
+      "file_edit"
+    ]
+  },
+  "paths": {
+    "allowedBasePaths": ["/home/riadhi", "/tmp", "/var/tmp"],
+    "blockedPatterns": [
+      "**/.*",
+      "**/node_modules/**",
+      "**/.git/**"
+    ]
+  },
+  "commands": {
+    "blocked": [
+      "rm -rf /*",
+      "chmod 777",
+      "dd if=",
+      "mkfs",
+      "fdisk",
+      "shutdown",
+      "reboot",
+      "curl*|*sh",
+      "wget*|*sh",
+      "sudo",
+      "su ",
+      "passwd",
+      "visudo",
+      "crontab",
+      "systemctl",
+      "service "
+    ],
+    "allowed": []
+  },
+  "logging": {
+    "level": "info",
+    "auditLogPath": "./logs/audit",
+    "maxLogSize": "10m",
+    "maxFiles": 10
+  },
+  "qwen": {
+    "workDir": "/home/riadhi",
+    "maxOutputLength": 4000,
+    "timeout": 300000,
+    "model": "",
+    "cliPath": "/home/linuxbrew/.linuxbrew/bin/qwen"
+  },
+  "server": {
+    "port": 3000,
+    "host": "127.0.0.1"
+  }
+}
